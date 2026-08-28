@@ -4,7 +4,7 @@ A lightweight session logger for builders who work with AI. You log notable buil
 
 ## Project status
 
-Shelved after Phase 1, and left here on purpose. The foundation works: auth, protected routes, the landing page, and the full database schema with row-level security. The dashboard, log form, analysis, and review views exist as stubs with a complete spec and phase-by-phase build plan in `docs/`. If the idea is useful to you, fork it and build the rest. The spec will carry you the whole way.
+In active development, Phase 1 of 4 complete. The foundation works: auth, protected routes, the landing page, and the full database schema with row-level security. The dashboard, log form, analysis, and review views exist as stubs with a complete spec and phase-by-phase build plan in `docs/`. It's open source, so if the idea is useful to you, you're welcome to clone it, follow along, or build ahead of me.
 
 ## What's built
 
@@ -15,7 +15,7 @@ Shelved after Phase 1, and left here on purpose. The foundation works: auth, pro
 - Landing page and branded 404
 - Stub pages for every later phase, each marked with the phase that builds it
 
-## What's not built
+## What's next
 
 Phases 2 through 4: the dashboard, the log entry form, the full log view with filters, the analysis view, and the monthly review. All of it is specified in detail in `docs/groundwork-kickoff.md`.
 
