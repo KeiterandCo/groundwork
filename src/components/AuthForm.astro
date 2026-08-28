@@ -31,6 +31,7 @@ const heading = isSignup ? "Create your account" : "Log in";
         <p id="password-error" class="error" hidden></p>
       </div>
       <button class="btn btn-accent" type="submit">{isSignup ? "Sign up" : "Log in"}</button>
+      <p id="auth-notice" class="label" role="status" hidden></p>
     </form>
     <p style="margin-top:0.8rem; color:var(--color-text-muted);">
       {isSignup ? "Already have an account?" : "Need an account?"}
@@ -41,7 +42,7 @@ const heading = isSignup ? "Create your account" : "Log in";
   </div>
 </section>
 
-<script type="module">
+<script>
   import { supabase } from "../lib/supabase";
 
   const form = document.getElementById("auth-form");
@@ -95,9 +96,15 @@ const heading = isSignup ? "Create your account" : "Log in";
         return;
       }
       const token = data.session?.access_token;
-      if (token) {
-        document.cookie = `sb-access-token=${token}; Path=/; Max-Age=604800; SameSite=Lax`;
+      if (!token) {
+        const notice = document.getElementById("auth-notice");
+        if (notice) {
+          notice.textContent = "Check your email to confirm your account, then log in.";
+          notice.hidden = false;
+        }
+        return;
       }
+      document.cookie = `sb-access-token=${token}; Path=/; Max-Age=604800; SameSite=Lax`;
       location.href = "/dashboard";
       return;
     }
